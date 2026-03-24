@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Sistema - Organizar Dia a Dia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📅 Meu Sistema</h1>
+            <p>Organize seus horários, notas e tarefas com MySQL</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="mudarAba('horarios')">📚 Horários</button>
+            <button class="tab-btn" onclick="mudarAba('notas')">📝 Notas</button>
+            <button class="tab-btn" onclick="mudarAba('tarefas')">✅ Tarefas</button>
+        </div>
+
+        <!-- ABA HORÁRIOS -->
+        <div id="horarios" class="tab-content active">
+            <h2>📚 Meus Horários</h2>
+            <div class="form-group">
+                <input type="text" id="nomeHorario" placeholder="Ex: Estudar Matemática">
+                <select id="tipoHorario">
+                    <option value="estudo">📚 Estudo</option>
+                    <option value="treino">💪 Treino</option>
+                    <option value="refeicao">🍽️ Refeição</option>
+                </select>
+                <input type="time" id="horaHorario">
+                <button onclick="adicionarHorario()">Adicionar</button>
+            </div>
+            <div id="listaHorarios" class="lista"></div>
+        </div>
+
+        <!-- ABA NOTAS -->
+        <div id="notas" class="tab-content">
+            <h2>📝 Minhas Notas</h2>
+            <div class="form-group" style="flex-direction: column;">
+                <textarea id="conteudoNota" placeholder="Escreva sua nota aqui..." rows="4"></textarea>
+                <button onclick="adicionarNota()">Adicionar Nota</button>
+            </div>
+            <div id="listaNotas" class="lista"></div>
+        </div>
+
+        <!-- ABA TAREFAS -->
+        <div id="tarefas" class="tab-content">
+            <h2>✅ Minhas Tarefas</h2>
+            <div class="form-group">
+                <input type="text" id="nomeTarefa" placeholder="Ex: Fazer lição de casa">
+                <select id="tipoTarefa">
+                    <option value="pessoal">👤 Pessoal</option>
+                    <option value="escolar">🎓 Escolar</option>
+                </select>
+                <button onclick="adicionarTarefa()">Adicionar</button>
+            </div>
+            <div id="listaTarefas" class="lista"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
